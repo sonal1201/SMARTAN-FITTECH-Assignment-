@@ -1,16 +1,20 @@
-const express = require("express");
-const v1Router = require("./routes/extractPose-route");
+import express from "express";
+import apiRouter from "./routes/extractPose-route.js";
+import connectMongo from "./config/mongo.js";
 
 const app = express();
 
-app.use("/", (req, res) => {
-  res.status(200).json({
-    message: "Server is Listening",
-  });
-});
+connectMongo();
 
-app.use("/v1", v1Router);
+// app.get("/", (req, res) => {
+//   res.status(200).json({
+//     message: "Server is Listening",
+//   });
+// });
 
-app.listen(process.env.PORT, (req, res) => {
+app.use("/api", apiRouter);
+
+app.listen(3001, (req, res) => {
+    
   console.log("Server Running on  3001");
 });

@@ -1,8 +1,9 @@
-const express = require("express");
-const { poseExtracter } = require("../controllers/pose-controller");
+import express from "express";
+import { poseExtracter } from "../controllers/pose-controller.js";
+import upload from "../middleware/multer.js";
 
 const router = express.Router();
 
-router.use("/extract-pose", poseExtracter);
+router.use("/extract-pose", upload, poseExtracter);
 
-module.exports = router;
+export default router;

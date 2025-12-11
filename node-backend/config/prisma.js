@@ -1,8 +1,16 @@
-import { PrismaClient } from "@prisma/client";
-// Extend the global object to include the PrismaClient instance
+import clientPkg from "@prisma/client";
+import { PrismaPg } from "@prisma/adapter-pg";
 
-export const prisma = globalThis.prisma || new PrismaClient();
-// Ensure the PrismaClient instance is not recreated in development
-if (process.env.NODE_ENV !== "production") globalThis.prisma = prisma;
+import dotenv from "dotenv";
+
+dotenv.config();
+
+const { PrismaClient } = clientPkg;
+
+const adapter = new PrismaPg({
+  connectionString: process.env.DATABASE_URL,
+});
+
+const prisma = new PrismaClient({ adapter });
 
 export default prisma;

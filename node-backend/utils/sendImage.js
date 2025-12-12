@@ -8,13 +8,26 @@ async function sendImageToPython(file) {
     contentType: file.mimetype,
   });
 
-  const response = await axios.post(
-    "http://localhost:5001/extract-pose",
-    form,
-    { headers: form.getHeaders() }
-  );
+  try {
+    const response = await axios.post(
+      "http://localhost:5001/extract-pose",
+      form,
+      { headers: form.getHeaders() }
+    );
 
-  return response.data;
+    if (response.data.error) {
+      throw new Error("Python error: " + response.data.error);
+    }
+
+    if (!response.data.keypoints) {
+      throw new Error("Python did not return keypoints");
+    }
+
+    return response.data;
+  } catch (err) {
+    console.error("error:", err.message);
+    throw err;
+  }
 }
 
 export default sendImageToPython;
